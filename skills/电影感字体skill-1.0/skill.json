@@ -1,0 +1,29 @@
+{
+  "name": "电影感字体skill-1.0",
+  "slug": "cinematic-typography",
+  "version": "1.0",
+  "entry": "SKILL.md",
+  "summary": "从成熟案例的字体原文继承笔触、字形与构图，创作电影感中文艺术手写字、诗歌字标与透明背景艺术字",
+  "origin": "self",
+  "source": "用户提供的电影感字体 skill 资料包（原始提示词驱动版）按技能构建专家-3.0 规范与仓库资产体系重构",
+  "updated": "2026-12-05",
+  "category": "视觉设计",
+  "status": "draft",
+  "subcategory": "字体设计",
+  "validation": "仓库结构校验、技能静态验收与案例库完整性校验已通过；真实会话触发率、图像生成与透明背景效果待实测",
+  "tags": [
+    "艺术字",
+    "手写字",
+    "电影感字体",
+    "图片生成",
+    "透明背景",
+    "海报标题"
+  ],
+  "content_type": "Skill",
+  "id": "电影感字体skill",
+  "repository": {
+    "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+    "branch": "main",
+    "path": "skills/电影感字体skill-1.0"
+  }
+}

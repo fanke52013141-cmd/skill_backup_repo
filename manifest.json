@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "skills": [
     {
       "name": "PRD工程师-2.0",
@@ -25,6 +25,37 @@
         "path": "skills/PRD工程师-2.0"
       },
       "directory": "PRD工程师-2.0"
+    },
+    {
+      "name": "PRD撰写专家-6.0",
+      "slug": "prd-writer-expert",
+      "version": "6.0",
+      "entry": "SKILL.md",
+      "summary": "通用 B 端与 C 端 PRD 撰写专家：支持审原型写文档与只写文档两模式，输出精准无黑话、飞书友好、含 Mermaid 流程图与后端数据规则的人机共读需求文档",
+      "origin": "self",
+      "source": "由公选王PRD撰写专家-5.0 重构升级并完全通用化，按技能构建专家-3.0 规范构建",
+      "updated": "2026-12-04",
+      "category": "产品经理",
+      "status": "active",
+      "subcategory": "需求文档",
+      "tags": [
+        "PRD",
+        "需求文档",
+        "原型审查",
+        "B端",
+        "C端",
+        "飞书文档",
+        "Mermaid",
+        "人机共读"
+      ],
+      "content_type": "Skill",
+      "id": "PRD撰写专家",
+      "repository": {
+        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+        "branch": "main",
+        "path": "skills/PRD撰写专家-6.0"
+      },
+      "directory": "PRD撰写专家-6.0"
     },
     {
       "name": "Vibe Coding教练-2.0",
@@ -136,37 +167,6 @@
         "path": "skills/公考遴选需求探索-2.0"
       },
       "directory": "公考遴选需求探索-2.0"
-    },
-    {
-      "name": "PRD撰写专家-6.0",
-      "slug": "prd-writer-expert",
-      "version": "6.0",
-      "entry": "SKILL.md",
-      "summary": "通用 B 端与 C 端 PRD 撰写专家：支持审原型写文档与只写文档两模式，输出精准无黑话、飞书友好、含 Mermaid 流程图与后端数据规则的人机共读需求文档",
-      "origin": "self",
-      "source": "由公选王PRD撰写专家-5.0 重构升级并完全通用化，按技能构建专家-3.0 规范构建",
-      "updated": "2026-12-04",
-      "category": "产品经理",
-      "status": "active",
-      "subcategory": "需求文档",
-      "tags": [
-        "PRD",
-        "需求文档",
-        "原型审查",
-        "B端",
-        "C端",
-        "飞书文档",
-        "Mermaid",
-        "人机共读"
-      ],
-      "content_type": "Skill",
-      "id": "PRD撰写专家",
-      "repository": {
-        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
-        "branch": "main",
-        "path": "skills/PRD撰写专家-6.0"
-      },
-      "directory": "PRD撰写专家-6.0"
     },
     {
       "name": "分镜板提示词-2.0",
@@ -322,6 +322,36 @@
         "path": "skills/提示词工程师-2.0"
       },
       "directory": "提示词工程师-2.0"
+    },
+    {
+      "name": "电影感字体skill-1.0",
+      "slug": "cinematic-typography",
+      "version": "1.0",
+      "entry": "SKILL.md",
+      "summary": "从成熟案例的字体原文继承笔触、字形与构图，创作电影感中文艺术手写字、诗歌字标与透明背景艺术字",
+      "origin": "self",
+      "source": "用户提供的电影感字体 skill 资料包（原始提示词驱动版）按技能构建专家-3.0 规范与仓库资产体系重构",
+      "updated": "2026-12-05",
+      "category": "视觉设计",
+      "status": "draft",
+      "subcategory": "字体设计",
+      "validation": "仓库结构校验、技能静态验收与案例库完整性校验已通过；真实会话触发率、图像生成与透明背景效果待实测",
+      "tags": [
+        "艺术字",
+        "手写字",
+        "电影感字体",
+        "图片生成",
+        "透明背景",
+        "海报标题"
+      ],
+      "content_type": "Skill",
+      "id": "电影感字体skill",
+      "repository": {
+        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+        "branch": "main",
+        "path": "skills/电影感字体skill-1.0"
+      },
+      "directory": "电影感字体skill-1.0"
     },
     {
       "name": "蒸馏万物skill-1.0",

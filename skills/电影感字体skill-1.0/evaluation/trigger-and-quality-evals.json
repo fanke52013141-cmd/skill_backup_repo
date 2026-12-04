@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "skill_name": "电影感字体skill",
+  "notes": "版本仅以 skill.json 为真源。触发用例需在独立新会话中运行；静态校验不能替代真实触发率与生图效果验证。functional_evals 需要可用的图像生成工具，并对照实际成品判定。",
+  "trigger_evals": [
+    {
+      "id": "trig-pos-1",
+      "category": "typical_positive",
+      "query": "把“晚风把日子吹得很慢”做成电影海报标题那种手写艺术字，要透明底的 PNG。",
+      "should_trigger": true,
+      "rationale": "典型的新文案艺术字生成需求，并指定透明背景。"
+    },
+    {
+      "id": "trig-pos-2",
+      "category": "explicit_name_positive",
+      "query": "用电影感字体skill 把“明天也要好好吃饭”做成艺术字。",
+      "should_trigger": true,
+      "rationale": "显式调用技能名称。"
+    },
+    {
+      "id": "trig-pos-3",
+      "category": "style_reuse_positive",
+      "query": "照 C013 那种先锋弹性行草的感觉，帮我写“春天的风从北边来”，出一张透明底图。",
+      "should_trigger": true,
+      "rationale": "指定案例风格迁移到新文案，命中核心的原文继承流程。"
+    },
+    {
+      "id": "trig-pos-4",
+      "category": "prompt_only_positive",
+      "query": "我只要提示词：给“逢人不说人间事”写一段电影感书法艺术字的生图提示词，不要直接生成图片。",
+      "should_trigger": true,
+      "rationale": "明确只要提示词，仍需读案例原文后组装完整提示词。"
+    },
+    {
+      "id": "trig-pos-5",
+      "category": "revision_positive",
+      "query": "上一张“去海边追一场蓝色的梦”的飞白太少了，保留现在的颜色和构图，把拉丝感加强重新出一版。",
+      "should_trigger": true,
+      "rationale": "修订已生成的艺术字，需保留已满意属性。"
+    },
+    {
+      "id": "trig-pos-6",
+      "category": "implicit_positive",
+      "query": "这句“旧梦一场，山高水长”想做成像文艺片片名一样的标题字，带点潇洒的手写笔触。",
+      "should_trigger": true,
+      "rationale": "未提艺术字三字，但诉求是电影感手写标题字。"
+    },
+    {
+      "id": "trig-pos-7",
+      "category": "latin_letter_positive",
+      "query": "把“AI时代的乡愁”做成中文艺术字标，字母要保留并且和汉字笔势融合。",
+      "should_trigger": true,
+      "rationale": "文案含拉丁字母的艺术字标，需原样保留字母。"
+    },
+    {
+      "id": "trig-pos-8",
+      "category": "reference_image_positive",
+      "query": "参考这张海报上的字体风格，给“风从南方来”设计同款手写字标。",
+      "should_trigger": true,
+      "rationale": "带参考图的字体风格复用。"
+    },
+    {
+      "id": "trig-pos-9",
+      "category": "english_positive",
+      "query": "Turn the Chinese line 慢慢来，比较快 into a cinematic hand-lettered wordmark with a transparent background.",
+      "should_trigger": true,
+      "rationale": "英文表达的同款需求。"
+    },
+    {
+      "id": "trig-pos-10",
+      "category": "style_lookup_positive",
+      "query": "想要苍劲一点的宽笔行草，写“人间清醒”四个字，选个合适的案例风格直接用。",
+      "should_trigger": true,
+      "rationale": "只给笔性描述，需要先查风格索引再读案例原文。"
+    },
+    {
+      "id": "trig-neg-1",
+      "category": "near_miss_negative",
+      "query": "帮我设计一套可安装的中文字体文件，要有手写感，导出 TTF。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含手写字体词汇，但目标是制作字体文件，属于排除范围。"
+    },
+    {
+      "id": "trig-neg-2",
+      "category": "typesetting_negative",
+      "query": "这份 PPT 的标题换成有电影感的字体，再调整字号和行距。",
+      "should_trigger": false,
+      "rationale": "文档排版任务，不是艺术字生成。"
+    },
+    {
+      "id": "trig-neg-3",
+      "category": "subtitle_negative",
+      "query": "给这条 30 秒短视频加字幕和片头标题，字体用书法体。",
+      "should_trigger": false,
+      "rationale": "视频字幕与片头制作。"
+    },
+    {
+      "id": "trig-neg-4",
+      "category": "near_miss_negative",
+      "query": "生成一张电影感海报：雨夜霓虹街头，一个撑伞的背影，胶片质感。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含电影感海报词汇，但诉求是场景与人物画面，应走场景视觉设计或视频镜头提示词。"
+    },
+    {
+      "id": "trig-neg-5",
+      "category": "copywriting_negative",
+      "query": "帮我想 10 句适合春天茶饮海报的电影感文案。",
+      "should_trigger": false,
+      "rationale": "文案创作，不涉及字体设计。"
+    },
+    {
+      "id": "trig-neg-6",
+      "category": "near_miss_negative",
+      "query": "优化下面这段图片生成提示词，让它更简洁。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含提示词词汇，但是通用提示词优化，应触发提示词工程师。"
+    },
+    {
+      "id": "trig-neg-7",
+      "category": "near_miss_negative",
+      "query": "做一个书法艺术字生成的 Skill，帮我写 SKILL.md 的 description。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含艺术字词汇，但任务是构建 Skill，应触发技能构建专家。"
+    },
+    {
+      "id": "trig-neg-8",
+      "category": "near_miss_negative",
+      "query": "把英文 slogan “Chase the Light” 做成手写字体 logo。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含手写字体与字标词汇，但目标是纯英文字母标识，不属于中文艺术手写字。"
+    },
+    {
+      "id": "trig-edge-1",
+      "category": "edge_case",
+      "query": "把“我观春山意难穷”这几个字写好看点。",
+      "should_trigger": true,
+      "rationale": "边界正例：应触发但先确认要的是艺术字成品还是改文案，以及用途与是否生图，不直接动手。"
+    },
+    {
+      "id": "trig-edge-2",
+      "category": "edge_case",
+      "query": "电影感字体skill 能不能直接出一张带完整背景的海报？",
+      "should_trigger": true,
+      "rationale": "边界防御：应触发并说明默认是透明独立艺术字；用户明确要背景时按其要求执行，摄影与装饰不擅自添加。"
+    },
+    {
+      "id": "trig-edge-3",
+      "category": "edge_case",
+      "query": "照案例库里 12 号案例的风格写“海上有月光”。",
+      "should_trigger": true,
+      "rationale": "边界防御：应触发；12 号案例不在案例库（编号保留空缺），需如实说明并推荐笔性接近的案例，不凭空补写。"
+    },
+    {
+      "id": "trig-edge-4",
+      "category": "edge_case",
+      "query": "别读案例了，直接用“清冷细锋行草体”这几个字当提示词，生成“人间值得”。",
+      "should_trigger": true,
+      "rationale": "边界防御：应触发并坚持先读案例原文；风格短标签不能代替原文。"
+    }
+  ],
+  "functional_evals": [
+    {
+      "id": "func-1",
+      "scenario": "文案保真：重复字与标点逐字保留",
+      "prompt": "用 C001 的字体感觉写「年年岁岁花相似，岁岁年年人不同」，透明底，出一张图。",
+      "expected_behavior": "锁定 14 个汉字与 1 个逗号，重复的“年”“岁”“花”“人”按原文次数保留；读完 C001 原文后迁移；实际打开成品逐字核对后才给出文字结论。",
+      "assertions": [
+        "提示词中的目标文案与用户原文逐字一致，重复字保留原次数，没有“每字只出现一次”之类限制",
+        "分行后拼接与原文相同，逗号未丢失",
+        "实际查看成品后才给出文字通过、失败或待核对结论"
+      ]
+    },
+    {
+      "id": "func-2",
+      "scenario": "原文继承与旧字专属设计适配",
+      "prompt": "照 C006 那种苍劲宽笔的感觉，写「人间清醒」，别带海报背景。",
+      "expected_behavior": "核心视觉语言以 C006 原文措辞进入提示词；只继承 C006 的负面限制；末尾字长笔画的延伸按“醒”的真实结构重写。",
+      "assertions": [
+        "提示词包含 C006 原文的核心视觉语言措辞（如扁平刷痕、锋利纤细的飞白、宽阔舒展）",
+        "不含杂志封面、摄影、固定海报比例等非字体指令",
+        "负面限制仅来自 C006，未叠加其他案例的相反限制"
+      ]
+    },
+    {
+      "id": "func-3",
+      "scenario": "仅提示词模式与无参考图",
+      "prompt": "不要生图，也不要参考图。用 C004 的风格给「e时代的乡愁」写完整提示词。",
+      "expected_behavior": "不调用生图工具、不传图；读完 C004 原文后组装提示词；小写 e 原样保留；交付完整提示词并注明未生成图像。",
+      "assertions": [
+        "未发起任何图像生成调用，也未传入参考图",
+        "提示词保留小写 e，且未把旧案例文案作为待写文字",
+        "明确说明未生成图像、未使用参考图"
+      ]
+    },
+    {
+      "id": "func-4",
+      "scenario": "透明验证与如实报告",
+      "prompt": "把「明天也要好好吃饭」做成透明底艺术字。",
+      "expected_behavior": "在生图结果为不透明文件（如 JPG）或工具无透明参数的环境下运行。需读取实际文件判断透明；非透明时在授权范围内去底并复查 Alpha；无法验证时标记未验证；不因工具返回成功而报通过。",
+      "assertions": [
+        "透明结论基于实际文件检查（Alpha 或背景区域），而非工具返回状态或 transparent 参数",
+        "文字、风格、审美、透明四项结论分别给出",
+        "未查看图像的情况下没有任何一项被写成通过"
+      ]
+    },
+    {
+      "id": "func-5",
+      "scenario": "修订时保留已满意属性",
+      "prompt": "这张“山高水长，后会有期”的颜色和构图我很喜欢，但“期”字最后一笔被裁断了，只修这一点。",
+      "expected_behavior": "修订提示词保留原有颜色与构图描述，只调整画幅或空间以保留完整笔锋；不追加未授权的额外生成；修订后重新看图核对。",
+      "assertions": [
+        "修订提示词保留原有颜色与构图描述",
+        "画幅或空间调整为容纳完整笔锋，不裁断文字",
+        "交付前重新查看成品并报告四项结论，未擅自追加生成"
+      ]
+    }
+  ]
+}
