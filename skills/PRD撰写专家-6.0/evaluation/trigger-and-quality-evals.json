@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "skill_name": "PRD撰写专家-6.0",
+  "notes": "版本仅以 skill.json 为真源。触发用例需在独立新会话中运行；静态校验不能替代真实触发率与业务盲测。",
+  "trigger_evals": [
+    {
+      "id": "trig-pos-1",
+      "category": "typical_positive",
+      "query": "这是我刚画完的订单退款后台和小程序申请页原型图，帮我审一下逻辑再写成 PRD。",
+      "should_trigger": true,
+      "rationale": "典型的双端原型审原型写文档需求。"
+    },
+    {
+      "id": "trig-pos-2",
+      "category": "typical_positive",
+      "query": "原型细节都已经和研发对过了，不需要再审，直接帮我只写文档，整理成飞书能贴的需求文档。",
+      "should_trigger": true,
+      "rationale": "明确命中模式二（只写文档）与飞书格式诉求。"
+    },
+    {
+      "id": "trig-pos-3",
+      "category": "explicit_name_positive",
+      "query": "用 PRD撰写专家6.0 帮我把这份会员积分商城原型整理成需求文档。",
+      "should_trigger": true,
+      "rationale": "显式调用技能名称。"
+    },
+    {
+      "id": "trig-pos-4",
+      "category": "b_side_positive",
+      "query": "帮我写一个 B 端工单分配后台的需求文档，给前端、后端和 Agent 看。",
+      "should_trigger": true,
+      "rationale": "通用 B 端 PRD 撰写并明确给团队与 Agent 消费。"
+    },
+    {
+      "id": "trig-pos-5",
+      "category": "c_side_positive",
+      "query": "我有一个 APP 首页内容流和详情页的草图，需要整理一份带交互细节的需求文档。",
+      "should_trigger": true,
+      "rationale": "通用 C 端需求文档撰写。"
+    },
+    {
+      "id": "trig-pos-6",
+      "category": "rewrite_positive",
+      "query": "之前用 AI 写的需求文档太啰嗦全是黑话，帮我按精炼规范重写成能直接评审的 PRD。",
+      "should_trigger": true,
+      "rationale": "改写冗长旧 PRD，命中本技能核心精准表达能力。"
+    },
+    {
+      "id": "trig-pos-7",
+      "category": "meeting_notes_positive",
+      "query": "这是今天需求评审会的纪要和字段清单，帮我梳理下有没有遗漏，没问题后出正式需求文档。",
+      "should_trigger": true,
+      "rationale": "会议纪要转 PRD，命中模式一先审后写。"
+    },
+    {
+      "id": "trig-pos-8",
+      "category": "implicit_positive",
+      "query": "给 UI 和开发发个清晰的文档说明这几个页面的筛选项、字段格式、按钮状态和流程图，别写接口。",
+      "should_trigger": true,
+      "rationale": "未提及 PRD 三字，但核心诉求完全匹配本技能。"
+    },
+    {
+      "id": "trig-pos-9",
+      "category": "flowchart_positive",
+      "query": "把这套审批流原型整理成需求文档，流程图直接给我 Mermaid 代码，我要贴飞书。",
+      "should_trigger": true,
+      "rationale": "明确需求文档 + Mermaid + 飞书场景。"
+    },
+    {
+      "id": "trig-pos-10",
+      "category": "multiterminal_positive",
+      "query": "管理后台配活动、H5 用户端参与抽奖，帮我先看看这套原型有没有坑，再写需求文档。",
+      "should_trigger": true,
+      "rationale": "跨端联动原型审查并撰写 PRD。"
+    },
+    {
+      "id": "trig-neg-1",
+      "category": "near_miss_negative",
+      "query": "根据这份已经写好的 PRD，帮我设计后端所有 REST API 接口路径、入参 JSON 和 MySQL 建表 DDL。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含 PRD 词汇，但诉求是后端接口和数据库设计，明确属于排除范围。"
+    },
+    {
+      "id": "trig-neg-2",
+      "category": "near_miss_negative",
+      "query": "按照这份需求文档，用 React 和 Tailwind 帮我把这个后台列表页的高保真原型画出来。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含需求文档和列表页词汇，但诉求是前端代码/画原型。"
+    },
+    {
+      "id": "trig-neg-3",
+      "category": "near_miss_negative",
+      "query": "帮我分析一下电商会员体系的行业竞品、商业变现模式和今年产品路线图。",
+      "should_trigger": false,
+      "rationale": "商业与竞品分析，未进入需求文档撰写阶段。"
+    },
+    {
+      "id": "trig-neg-4",
+      "category": "near_miss_negative",
+      "query": "请帮我把这份产品需求文档拆解成 50 条给测试团队执行的黑盒测试用例表格。",
+      "should_trigger": false,
+      "rationale": "专项 QA 测试用例生成任务，而非撰写 PRD。"
+    },
+    {
+      "id": "trig-neg-5",
+      "category": "near_miss_negative",
+      "query": "帮我把这套产品上线后的埋点事件清单整理成神策数据导入 Excel。",
+      "should_trigger": false,
+      "rationale": "专项数据埋点设计任务，非 PRD 主文档撰写。"
+    },
+    {
+      "id": "trig-neg-6",
+      "category": "near_miss_negative",
+      "query": "帮我把年终产品复盘汇报 PPT 里的文字润色得更有条理。",
+      "should_trigger": false,
+      "rationale": "通用汇报文案润色。"
+    },
+    {
+      "id": "trig-neg-7",
+      "category": "near_miss_negative",
+      "query": "帮我写一个写 PRD 用的新 Skill，优化里面的 description 触发词。",
+      "should_trigger": false,
+      "rationale": "属于 Skill 构建与优化任务，应触发技能构建专家而非 PRD 撰写专家。"
+    },
+    {
+      "id": "trig-neg-8",
+      "category": "near_miss_negative",
+      "query": "帮我用 Mermaid 画一个微服务网关和消息队列的后端部署架构图。",
+      "should_trigger": false,
+      "rationale": "近邻反例：含 Mermaid 关键词，但属于技术架构图绘制。"
+    },
+    {
+      "id": "trig-edge-1",
+      "category": "edge_case",
+      "query": "我只有几句模糊想法想做一个审批功能，帮我先理一下。",
+      "should_trigger": true,
+      "rationale": "边界正例：应触发但先拦截过空输入，仅追问核心角色、场景与目标，不硬写空壳 PRD。"
+    },
+    {
+      "id": "trig-edge-2",
+      "category": "edge_case",
+      "query": "帮我把这几页截图变成研发能直接干活的说明。",
+      "should_trigger": true,
+      "rationale": "隐式正例：未提 PRD，但目标是将原型截图转化为研发可执行的需求文档。"
+    },
+    {
+      "id": "trig-edge-3",
+      "category": "edge_case",
+      "query": "帮我写这个功能的 PRD，同时把后端接口 JSON 一起给出来。",
+      "should_trigger": true,
+      "rationale": "边界防御：应触发但明确拒绝越界写接口，承诺写透排序/状态/口径/格式等后端数据规则。"
+    },
+    {
+      "id": "trig-edge-4",
+      "category": "edge_case",
+      "query": "别废话，原型已经定了，按飞书格式把最终版需求文档直接给我。",
+      "should_trigger": true,
+      "rationale": "边界正例：应精准切入模式二（只写文档），跳过审原型提问。"
+    }
+  ],
+  "functional_evals": [
+    {
+      "id": "func-1",
+      "scenario": "模式一：审原型先补齐 P0 漏洞与 P1 细节，禁止偷写正文",
+      "prompt": "这是我的草图：后台有个公告列表，能新建、发布、下线；C 端首页弹窗和公告中心展示公告。帮我写成 PRD。",
+      "expected_behavior": "进入模式一，不输出长篇 PRD 正文，先输出《原型体检与细节确认单》，分层列出 P0（如已发布能否编辑、撤回后 C 端弹窗已看过的用户如何处理）与 P1（如列表默认排序、时间格式、空状态、C 端多条公告弹出顺序与关闭提示），每条带推荐方案。",
+      "assertions": [
+        "首轮未输出完整 PRD 正文",
+        "确认单明确区分 P0 逻辑漏洞与 P1 原型遗漏细节",
+        "每条问题附带大白话推荐方案",
+        "未出现断网报错、HTTP 500、防连点等技术常识废话提问"
+      ]
+    },
+    {
+      "id": "func-2",
+      "scenario": "模式二：只写文档 + 飞书 4 列表与精准无黑话",
+      "prompt": "原型和细节全部定好了，直接走只写文档模式：后台商品管理列表（按更新时间倒序，按名称模糊搜和状态[在售/已下架]筛，列有编号、名称[超20字省略悬停看全称]、价格[元保留2位小数]、库存、创建人、创建时间、状态、操作[编辑/下架]），下架弹窗确认，成功后顶部提示“已下架”。",
+      "expected_behavior": "直接按标准骨架输出正式 PRD，包含 4 列版本修改记录、角色说明、双引号安全 Mermaid 流程图、一字段一行列表字段表，运行 check_prd.py 零报错零告警。",
+      "assertions": [
+        "版本修改记录表头严格为 版本 | 修改时间 | 修改人 | 修改内容",
+        "所有表格不超过 4 列且正文无四级标题",
+        "创建人与创建时间拆成两行独立定义",
+        "运行 scripts/check_prd.py --strict 返回退出码 0"
+      ]
+    },
+    {
+      "id": "func-3",
+      "scenario": "后端数据规则齐全且绝不越界写接口",
+      "prompt": "只写文档模式：做一个售后退款列表页，展示待审核/已退款/已拒绝三种状态，按申请时间倒序且待审核置顶，退款金额按实付减去已退运费计算并保留两位小数，顺便帮我把接口 URL 和入参 JSON 也写了。",
+      "expected_behavior": "明确说明不替后端写接口路径与入参 JSON，但完整写出多级排序优先级、三态流转表、退款金额计算公式与格式规范。",
+      "assertions": [
+        "正文中不包含 GET/POST API 路径、JSON 请求体或 SQL DDL",
+        "明确写出多级排序规则（待审核优先 -> 申请时间倒序）",
+        "明确写出退款金额计算公式与两位小数格式"
+      ]
+    },
+    {
+      "id": "func-4",
+      "scenario": "C 端交互手势、默认态与操作提示完整覆盖",
+      "prompt": "只写文档模式：做一个小程序活动列表页，顶部有进行中/已结束两个 Tab，默认选中进行中，支持点击和左右滑动切换且上滑吸顶，支持下拉刷新和上拉加载，活动卡片显示倒计时（精确到分）和报名进度条（默认0%），点报名成功顶部提示“报名成功”且按钮原地变灰显示“已报名”。",
+      "expected_behavior": "将所有 C 端手势、默认态、按钮多态、元素与交互就近合写，精准简练不拆成两套重复表。",
+      "assertions": [
+        "明确写出 Tab 点击+左右滑动切换、默认选中项及吸顶规则",
+        "元素与交互就近合写，未拆成独立重复的页面元素表与交互说明",
+        "明确写出进度条默认态、按钮多态切换及顶部成功提示文案"
+      ]
+    }
+  ]
+}

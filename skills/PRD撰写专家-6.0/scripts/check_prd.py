@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""PRD 只读静态质量检查：飞书排版、标题深度、越界写接口、黑话与技术废话扫描。
+
+用法:
+  python scripts/check_prd.py <PRD_Markdown文件路径> [--strict] [--json]
+
+退出码:
+  0 = 无 E 级错误；--strict 模式下同时要求无 W 级告警
+  1 = 检查未通过
+  2 = 输入路径非法、不存在或无法读取
+
+仅只读检查本地 Markdown 文件，不修改任何文件，不联网。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
+BANNED_JARGON = (
+    "同源锚定",
+    "数据契约",
+    "封闭式骨架",
+    "页面拓扑",
+    "增量涟漪",
+    "强阻断弹窗",
+    "异构多模态",
+    "多模态作答",
+    "体验流畅",
+    "操作简单",
+    "页面美观",
+    "合理展示",
+    "适当校验",
+    "视情况处理",
+    "根据实际情况处理",
+    "抓手",
+    "赋能",
+    "落库",
+)
+
+TECH_BOILERPLATE = (
+    "HTTP 500",
+    "500异常",
+    "5xx",
+    "网络请求失败",
+    "接口超时提示重试",
+    "防抖防连点",
+    "防重复点击",
+    "去除首尾空格",
+    "服务器异常请稍后重试",
+)
+
+API_OR_DDL_PATTERNS = (
+    (re.compile(r"\b(?:GET|POST|PUT|PATCH|DELETE)\s+/[\w/{}.-]+"), "疑似越界编写后端 API 路由"),
+    (re.compile(r"\bCREATE\s+TABLE\b", re.I), "疑似越界编写数据库建表 DDL"),
+    (re.compile(r"\bALTER\s+TABLE\b", re.I), "疑似越界编写数据库变更 DDL"),
+    (re.compile(r"\b(?:VARCHAR|BIGINT|TINYINT|DECIMAL)\s*\(", re.I), "疑似越界编写数据库字段类型"),
+)
+
+PLACEHOLDER_PATTERNS = (
+    re.compile(r"\[(?:项目 / 需求名称|页面标准名称|字段名|标准名称|角色 A|状态一|模块一名称)\]"),
+    re.compile(r"\[(?:YYYY-MM-DD|V1\.0|姓名)\]"),
+)
+
+UNRESOLVED_MARKS = (
+    "[建议文案]",
+    "[待确认]",
+    "[待补充]",
+)
+
+HEADING_4_PLUS = re.compile(r"^#{4,}\s+(.+)$")
+TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$")
+MERMAID_UNQUOTED_PAREN = re.compile(r"^\s*[A-Za-z0-9_]+\[[^\"\]\n]*[（(][^\"\]\n]*\]")
+
+
+def count_table_cols(line: str) -> int:
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return len(stripped.split("|"))
+
+
+def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    items: list[dict] = []
+
+    def add(level: str, code: str, line_no: int, msg: str) -> None:
+        items.append({"level": level, "code": code, "line": line_no, "msg": msg})
+
+    in_code_block = False
+    code_lang = ""
+    mermaid_blocks = 0
+    max_table_cols = 0
+
+    for idx, line in enumerate(lines, start=1):
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            if not in_code_block:
+                in_code_block = True
+                code_lang = stripped[3:].strip().lower()
+                if code_lang == "mermaid":
+                    mermaid_blocks += 1
+            else:
+                in_code_block = False
+                code_lang = ""
+            continue
+
+        if in_code_block:
+            if code_lang == "mermaid":
+                if MERMAID_UNQUOTED_PAREN.search(line):
+                    add("W", "W03", idx, "Mermaid 节点文本包含括号且未用英文双引号包裹，飞书或渲染器可能报错")
+            elif code_lang in ("sql", "json", "http"):
+                for pat, desc in API_OR_DDL_PATTERNS:
+                    if pat.search(line):
+                        add("E", "E03", idx, f"{desc}: {stripped[:60]}")
+                        break
+            continue
+
+        if HEADING_4_PLUS.match(line):
+            add("E", "E01", idx, f"标题层级超过三级（飞书大纲过深）: {stripped[:50]}")
+
+        if TABLE_SEP_RE.match(line):
+            cols = count_table_cols(line)
+            max_table_cols = max(max_table_cols, cols)
+            if cols > 4:
+                add("E", "E02", idx, f"表格列数为 {cols} 列，超过飞书友好上限（4 列）")
+
+        for pat, desc in API_OR_DDL_PATTERNS:
+            if pat.search(line):
+                add("E", "E03", idx, f"{desc}: {stripped[:60]}")
+                break
+
+        for pat in PLACEHOLDER_PATTERNS:
+            match = pat.search(line)
+            if match:
+                add("E", "E04", idx, f"存在未替换模板占位符: {match.group(0)}")
+                break
+
+        for word in BANNED_JARGON:
+            if word in line:
+                add("W", "W01", idx, f"命中禁用黑话或模糊空话“{word}”，请改写为精准人话")
+
+        for phrase in TECH_BOILERPLATE:
+            if phrase in line:
+                add("W", "W02", idx, f"命中通用技术废话“{phrase}”，如非业务状态变更请删除")
+
+        for mark in UNRESOLVED_MARKS:
+            if mark in line:
+                add("W", "W04", idx, f"正文遗留未确认标记“{mark}”，建议在审原型阶段先与用户敲定")
+
+    if mermaid_blocks == 0:
+        add("W", "W03", 1, "未检测到 Mermaid 业务流程图代码块（```mermaid）")
+
+    stats: dict[str, object] = {
+        "file": str(path),
+        "lines": len(lines),
+        "mermaid_blocks": mermaid_blocks,
+        "max_table_cols": max_table_cols,
+        "errors": sum(1 for x in items if x["level"] == "E"),
+        "warnings": sum(1 for x in items if x["level"] == "W"),
+    }
+    return items, stats
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="只读校验 Markdown PRD 的飞书排版、精准表达、Mermaid 语法与反越界红线"
+    )
+    parser.add_argument("prd_path", help="待检查的 Markdown PRD 文件路径")
+    parser.add_argument("--strict", action="store_true", help="将 W 级告警也视为校验失败")
+    parser.add_argument("--json", action="store_true", help="向 stdout 输出结构化 JSON 报告")
+    args = parser.parse_args()
+
+    raw_path = args.prd_path
+    if ".." in Path(raw_path).parts:
+        print(
+            "参数错误: 路径不允许包含上级穿越段 '..'。请传入规范路径，例如: python scripts/check_prd.py ./order-prd.md",
+            file=sys.stderr,
+        )
+        return 2
+
+    target = Path(raw_path).expanduser().resolve()
+    if not target.exists() or not target.is_file():
+        print(
+            f"输入不存在或不是文件: {raw_path}。期望传入已存在的 .md 文件路径，例如: python scripts/check_prd.py ./order-prd.md",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        items, stats = inspect_prd(target)
+    except OSError as exc:
+        print(f"读取文件失败: {exc}", file=sys.stderr)
+        return 2
+
+    errors = [x for x in items if x["level"] == "E"]
+    warnings = [x for x in items if x["level"] == "W"]
+    passed = (len(errors) == 0) and (not args.strict or len(warnings) == 0)
+
+    if args.json:
+        print(json.dumps({"valid": passed, "stats": stats, "items": items}, ensure_ascii=False, indent=2))
+    else:
+        print("=" * 60)
+        print("PRD 静态质量检查报告")
+        print("=" * 60)
+        for key, value in stats.items():
+            print(f"  {key}: {value}")
+        print("-" * 60)
+        if not items:
+            print("  PASS  全部检查项通过")
+        for item in items:
+            print(f"  [{item['level']}] {item['code']} L{item['line']}  {item['msg']}")
+        print("-" * 60)
+        print(f"  RESULT {'PASS' if passed else 'FAIL'}")
+
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
