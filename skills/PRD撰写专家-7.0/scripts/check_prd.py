@@ -77,6 +77,12 @@ UNRESOLVED_MARKS = (
 )
 
 HEADING_4_PLUS = re.compile(r"^#{4,}\s+(.+)$")
+HEADING_3_RE = re.compile(r"^###\s+(.+)$")
+DEMOTED_PAGE_RE = re.compile(r"(?:详情页|修改页|编辑页|预览页|审核页|列表页|工作台)(?:[（(][^）)\n]+[）)])?$")
+MODAL_OR_SECTION_RE = re.compile(r"(?:弹窗|抽屉|浮层|面板|区域|区)$")
+MIXED_PERSPECTIVE_RE = re.compile(
+    r"(?:按视角|视角差异|普通[^\s，。；：、]{0,6}视角|提交人视角|审核员视角|管理员视角)"
+)
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$")
 MERMAID_UNQUOTED_PAREN = re.compile(r"^\s*[A-Za-z0-9_]+\[[^\"\]\n]*[（(][^\"\]\n]*\]")
 
@@ -129,6 +135,25 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
 
         if HEADING_4_PLUS.match(line):
             add("E", "E01", idx, f"标题层级超过三级（飞书大纲过深）: {stripped[:50]}")
+
+        h3_match = HEADING_3_RE.match(line)
+        if h3_match:
+            h3_title = h3_match.group(1).strip()
+            if DEMOTED_PAGE_RE.search(h3_title) and not MODAL_OR_SECTION_RE.search(h3_title):
+                add(
+                    "W",
+                    "W05",
+                    idx,
+                    f"疑似将独立页面降级为三级小节「{h3_title}」，建议升格为二级标题（##）与列表页平级",
+                )
+
+        if MIXED_PERSPECTIVE_RE.search(line):
+            add(
+                "W",
+                "W06",
+                idx,
+                "检测到按角色视角拆分页面描述，请确认是否为不同入口或不同核心任务的独立页面；若是，应拆为独立二级章节",
+            )
 
         if TABLE_SEP_RE.match(line):
             cols = count_table_cols(line)

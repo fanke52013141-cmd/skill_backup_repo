@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "skills": [
     {
-      "name": "PRD撰写专家-6.0",
+      "name": "PRD撰写专家-7.0",
       "slug": "prd-writer-expert",
-      "version": "6.0",
+      "version": "7.0",
       "entry": "SKILL.md",
-      "summary": "通用 B 端与 C 端 PRD 撰写专家：支持审原型写文档与只写文档两模式，输出精准无黑话、飞书友好、含 Mermaid 流程图与后端数据规则的人机共读需求文档",
+      "summary": "通用 B 端与 C 端 PRD 撰写专家：支持审原型写文档与只写文档两模式，严格按入口与职责独立拆页不混写，输出精准无黑话、飞书友好、含 Mermaid 流程图与后端数据规则的人机共读需求文档",
       "origin": "self",
-      "source": "由公选王PRD撰写专家-5.0 重构升级并完全通用化，按技能构建专家-3.0 规范构建",
-      "updated": "2026-12-04",
+      "source": "由 PRD撰写专家-6.0 升级，新增同页合写与独立拆页红线、独立页面平级二级拆章规范及防混写/防降级静态校验（W05/W06）",
+      "updated": "2026-12-06",
       "category": "产品经理",
       "status": "active",
       "subcategory": "需求文档",
@@ -29,9 +29,9 @@
       "repository": {
         "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
         "branch": "main",
-        "path": "skills/PRD撰写专家-6.0"
+        "path": "skills/PRD撰写专家-7.0"
       },
-      "directory": "PRD撰写专家-6.0"
+      "directory": "PRD撰写专家-7.0"
     },
     {
       "name": "Vibe Coding教练-2.0",
