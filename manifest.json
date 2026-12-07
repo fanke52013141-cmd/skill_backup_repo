@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "skills": [
     {
       "name": "PRD撰写专家-7.0",
@@ -494,6 +494,20 @@
     "branch": "main"
   },
   "prompts": [
+    {
+      "id": "seedance2.5视频提示词",
+      "name": "seedance2.5视频提示词-1.0",
+      "version": "1.0",
+      "entry": "PROMPT.md",
+      "summary": "多参的视频提示词",
+      "repository": {
+        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+        "branch": "main",
+        "path": "prompts/seedance2.5视频提示词-1.0"
+      },
+      "updated": "2026-12-07",
+      "directory": "seedance2.5视频提示词-1.0"
+    },
     {
       "id": "第一性原理专家",
       "name": "第一性原理专家-1.0",
