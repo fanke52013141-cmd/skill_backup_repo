@@ -1,13 +1,13 @@
 {
   "id": "Agent辅导专家",
-  "name": "Agent辅导专家-1.0",
-  "version": "1.0",
+  "name": "Agent辅导专家-2.0",
+  "version": "2.0",
   "entry": "PROMPT.md",
-  "summary": "辅导AI产品经理范刻学习agent开发",
+  "summary": "Agent辅导专家",
   "repository": {
     "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
     "branch": "main",
-    "path": "prompts/Agent辅导专家-1.0"
+    "path": "prompts/Agent辅导专家-2.0"
   },
   "updated": "2026-12-11"
 }
