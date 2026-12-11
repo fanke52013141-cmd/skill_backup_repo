@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-07",
+  "updated": "2026-12-11",
   "skills": [
     {
       "name": "PRD撰写专家-7.0",
@@ -494,6 +494,20 @@
     "branch": "main"
   },
   "prompts": [
+    {
+      "id": "Agent辅导专家",
+      "name": "Agent辅导专家-1.0",
+      "version": "1.0",
+      "entry": "PROMPT.md",
+      "summary": "辅导AI产品经理范刻学习agent开发",
+      "repository": {
+        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+        "branch": "main",
+        "path": "prompts/Agent辅导专家-1.0"
+      },
+      "updated": "2026-12-11",
+      "directory": "Agent辅导专家-1.0"
+    },
     {
       "id": "seedance2.5视频提示词",
       "name": "seedance2.5视频提示词-1.0",
