@@ -1,0 +1,13 @@
+{
+  "id": "seedance2.5视频提示词",
+  "name": "seedance2.5视频提示词-2.0",
+  "version": "2.0",
+  "entry": "PROMPT.md",
+  "summary": "面向真实素材、30 秒封顶的中文 Seedance 2.5 视频提示词",
+  "repository": {
+    "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+    "branch": "main",
+    "path": "prompts/seedance2.5视频提示词-2.0"
+  },
+  "updated": "2026-12-21"
+}

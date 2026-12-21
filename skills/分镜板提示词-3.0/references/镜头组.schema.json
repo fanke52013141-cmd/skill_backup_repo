@@ -101,11 +101,72 @@
               }
             },
             "additionalProperties": true
+          },
+          "opening_frame": {
+            "type": "object",
+            "required": [
+              "source_time_ms",
+              "start_state",
+              "camera_position"
+            ],
+            "properties": {
+              "source_time_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "start_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "camera_position": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": true
+          },
+          "source_duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 30,
+            "description": "可选；单个源镜时长，区别于上层镜头组总时长。"
           }
         },
         "additionalProperties": true
       }
+    },
+    "output_kind": {
+      "enum": [
+        "review_board",
+        "opening_frames"
+      ],
+      "default": "review_board"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "output_kind"
+        ],
+        "properties": {
+          "output_kind": {
+            "const": "opening_frames"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "shots": {
+            "items": {
+              "required": [
+                "opening_frame"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,25 +1,25 @@
 {
-  "name": "分镜板提示词-2.0",
-  "slug": "storyboard-panel-prompts",
-  "version": "2.0",
+  "name": "视频镜头提示词-3.0",
+  "slug": "video-shot-prompts",
+  "version": "3.0",
   "entry": "SKILL.md",
-  "summary": "把已有镜头组与视觉规范转为每板最多四格的静态分镜板提示词，保持镜序和连续性。",
+  "summary": "已有材料到中文视频镜头执行指令，区分首帧、视点与同期/后期声音；单镜与单条≤30秒。",
   "origin": "self-with-research",
   "source": "用户提供提示词与经核实公开专家资料",
-  "updated": "2026-10-26",
+  "updated": "2026-12-21",
   "category": "视频创作",
   "status": "draft",
   "validation": "结构校验与作者桌面案例；独立前向与实际生成待测试",
-  "subcategory": "分镜",
+  "subcategory": "视频生成",
   "tags": [
-    "图片生成",
-    "分镜预演"
+    "视频提示词",
+    "运镜"
   ],
   "content_type": "Skill",
-  "id": "分镜板提示词",
+  "id": "视频镜头提示词",
   "repository": {
     "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
     "branch": "main",
-    "path": "skills/分镜板提示词-2.0"
+    "path": "skills/视频镜头提示词-3.0"
   }
 }

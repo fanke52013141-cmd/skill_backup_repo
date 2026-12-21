@@ -1,0 +1,4 @@
+interface:
+  display_name: "分镜板提示词-3.0"
+  short_description: "2×2 审片分镜板或独立开拍帧提示词"
+  default_prompt: "用 $分镜板提示词-3.0 把既有镜头排成 2×2，区分审片代表帧与开拍首帧。"
