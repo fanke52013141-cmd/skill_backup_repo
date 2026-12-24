@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""PRD 只读静态质量检查：飞书排版、标题深度、越界写接口、黑话与技术废话扫描。
+"""PRD 只读静态质量检查：飞书排版、标题深度、越界写接口、黑话、技术废话、页面拆分与精简度扫描。
 
 用法:
   python scripts/check_prd.py <PRD_Markdown文件路径> [--strict] [--json]
@@ -46,6 +46,7 @@ BANNED_JARGON = (
     "落库",
 )
 
+# 仅拦截普通同步接口通用工程废话，不误杀 AI 异步任务的业务级自动重试/超时/轮询
 TECH_BOILERPLATE = (
     "HTTP 500",
     "500异常",
@@ -56,6 +57,25 @@ TECH_BOILERPLATE = (
     "防重复点击",
     "去除首尾空格",
     "服务器异常请稍后重试",
+)
+
+# 功能正文中常见的动机解释与啰嗦套话（跳过需求背景/概述区）
+VERBOSE_FILLERS = (
+    "为了防止",
+    "为了避免",
+    "以避免用户",
+    "以避免出现",
+    "以防止用户",
+    "从而提升",
+    "从而降低",
+    "从而避免",
+    "需要注意的是",
+    "需要说明的是",
+    "在此情况下",
+    "进行相应的",
+    "不做任何修改",
+    "不做任何处理",
+    "请您耐心等待",
 )
 
 API_OR_DDL_PATTERNS = (
@@ -76,6 +96,7 @@ UNRESOLVED_MARKS = (
     "[待补充]",
 )
 
+HEADING_1_2_RE = re.compile(r"^#{1,2}\s+(.+)$")
 HEADING_4_PLUS = re.compile(r"^#{4,}\s+(.+)$")
 HEADING_3_RE = re.compile(r"^###\s+(.+)$")
 DEMOTED_PAGE_RE = re.compile(r"(?:详情页|修改页|编辑页|预览页|审核页|列表页|工作台)(?:[（(][^）)\n]+[）)])?$")
@@ -85,6 +106,10 @@ MIXED_PERSPECTIVE_RE = re.compile(
 )
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$")
 MERMAID_UNQUOTED_PAREN = re.compile(r"^\s*[A-Za-z0-9_]+\[[^\"\]\n]*[（(][^\"\]\n]*\]")
+TOAST_TIP_RE = re.compile(r"(?<!弹窗)(?:顶部)?提示[：:]?\s*`?[“\"「]([^”\"」\n]+)[”\"」]`?")
+
+MAX_PARAGRAPH_CHARS = 135
+MAX_TOAST_CHARS = 22
 
 
 def count_table_cols(line: str) -> int:
@@ -94,6 +119,13 @@ def count_table_cols(line: str) -> int:
     if stripped.endswith("|"):
         stripped = stripped[:-1]
     return len(stripped.split("|"))
+
+
+def plain_length(line: str) -> int:
+    cleaned = re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", line)
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
+    cleaned = cleaned.replace("**", "").replace("`", "")
+    return len(cleaned.strip())
 
 
 def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
@@ -106,8 +138,10 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
 
     in_code_block = False
     code_lang = ""
+    mermaid_is_state = False
     mermaid_blocks = 0
     max_table_cols = 0
+    in_background_section = False
 
     for idx, line in enumerate(lines, start=1):
         stripped = line.strip()
@@ -115,16 +149,20 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
             if not in_code_block:
                 in_code_block = True
                 code_lang = stripped[3:].strip().lower()
+                mermaid_is_state = False
                 if code_lang == "mermaid":
                     mermaid_blocks += 1
             else:
                 in_code_block = False
                 code_lang = ""
+                mermaid_is_state = False
             continue
 
         if in_code_block:
             if code_lang == "mermaid":
-                if MERMAID_UNQUOTED_PAREN.search(line):
+                if stripped.startswith("stateDiagram"):
+                    mermaid_is_state = True
+                if not mermaid_is_state and MERMAID_UNQUOTED_PAREN.search(line):
                     add("W", "W03", idx, "Mermaid 节点文本包含括号且未用英文双引号包裹，飞书或渲染器可能报错")
             elif code_lang in ("sql", "json", "http"):
                 for pat, desc in API_OR_DDL_PATTERNS:
@@ -132,6 +170,11 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
                         add("E", "E03", idx, f"{desc}: {stripped[:60]}")
                         break
             continue
+
+        h12_match = HEADING_1_2_RE.match(line)
+        if h12_match:
+            title_text = h12_match.group(1).strip()
+            in_background_section = any(k in title_text for k in ("需求概述", "需求背景", "文档信息"))
 
         if HEADING_4_PLUS.match(line):
             add("E", "E01", idx, f"标题层级超过三级（飞书大纲过深）: {stripped[:50]}")
@@ -184,6 +227,39 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
             if mark in line:
                 add("W", "W04", idx, f"正文遗留未确认标记“{mark}”，建议在审原型阶段先与用户敲定")
 
+        # W07: 正文单段/单条超长检查（排除表格、标题、引用与分隔线）
+        if stripped and not stripped.startswith(("|", "#", ">", "---")):
+            plen = plain_length(line)
+            if plen > MAX_PARAGRAPH_CHARS:
+                add(
+                    "W",
+                    "W07",
+                    idx,
+                    f"单条/单段长达 {plen} 字（超 {MAX_PARAGRAPH_CHARS} 字），建议拆为编号短步、子项或 2~3 列条件结果表",
+                )
+
+        # W08: 功能区动机解释与啰嗦套话检查（需求概述/背景区除外）
+        if not in_background_section and "需求背景" not in line:
+            for filler in VERBOSE_FILLERS:
+                if filler in line:
+                    add(
+                        "W",
+                        "W08",
+                        idx,
+                        f"命中动机解释或啰嗦套话“{filler}”，功能细则仅保留「条件 -> 动作 -> 结果」",
+                    )
+
+        # W09: 操作顶部提示文案字数红线检查
+        for tip_match in TOAST_TIP_RE.finditer(line):
+            tip_text = tip_match.group(1).strip()
+            if len(tip_text) > MAX_TOAST_CHARS:
+                add(
+                    "W",
+                    "W09",
+                    idx,
+                    f"操作提示文案“{tip_text[:20]}…”长达 {len(tip_text)} 字（超 {MAX_TOAST_CHARS} 字），建议压至 20 字以内",
+                )
+
     if mermaid_blocks == 0:
         add("W", "W03", 1, "未检测到 Mermaid 业务流程图代码块（```mermaid）")
 
@@ -200,7 +276,7 @@ def inspect_prd(path: Path) -> tuple[list[dict], dict[str, object]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="只读校验 Markdown PRD 的飞书排版、精准表达、Mermaid 语法与反越界红线"
+        description="只读校验 Markdown PRD 的飞书排版、极简压缩、Mermaid 语法与反越界红线"
     )
     parser.add_argument("prd_path", help="待检查的 Markdown PRD 文件路径")
     parser.add_argument("--strict", action="store_true", help="将 W 级告警也视为校验失败")

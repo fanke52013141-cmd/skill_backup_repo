@@ -1,0 +1,31 @@
+{
+  "name": "PRD撰写专家-8.0",
+  "slug": "prd-writer-expert",
+  "version": "8.0",
+  "entry": "SKILL.md",
+  "summary": "通用 B/C 端 PRD 撰写专家：支持审原型写文档与只写文档两模式，按入口独立拆页、以泳道状态图替代冗余前置表、按需加载 AI 异步生成与敏感词预替换规则，输出极简零啰嗦、飞书与 Coding Agent 友好的需求文档",
+  "origin": "self",
+  "source": "由 PRD撰写专家-7.0 升级，新增按需加载的 AI 异步生成与强合规敏感词预替换模块（自动重试、列表轮询、送模型前预替换），取消默认统一名词表与前置状态流转大表改用泳道/状态图，确立管理台顶部提示极简规范与反啰嗦压缩硬规，并在 check_prd.py 新增 W07/W08/W09 精简度校验",
+  "updated": "2026-12-24",
+  "category": "产品经理",
+  "status": "active",
+  "subcategory": "需求文档",
+  "tags": [
+    "PRD",
+    "需求文档",
+    "原型审查",
+    "B端",
+    "C端",
+    "AI生成",
+    "飞书文档",
+    "Mermaid",
+    "人机共读"
+  ],
+  "content_type": "Skill",
+  "id": "PRD撰写专家",
+  "repository": {
+    "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+    "branch": "main",
+    "path": "skills/PRD撰写专家-8.0"
+  }
+}
