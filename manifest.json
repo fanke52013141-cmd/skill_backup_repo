@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "skills": [
     {
       "name": "PRD撰写专家-8.0",
@@ -522,6 +522,20 @@
       },
       "updated": "2026-12-21",
       "directory": "seedance2.5视频提示词-2.0"
+    },
+    {
+      "id": "图片提示词优化",
+      "name": "图片提示词优化-1.0",
+      "version": "1.0",
+      "entry": "PROMPT.md",
+      "summary": "初步版本",
+      "repository": {
+        "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+        "branch": "main",
+        "path": "prompts/图片提示词优化-1.0"
+      },
+      "updated": "2026-12-26",
+      "directory": "图片提示词优化-1.0"
     },
     {
       "id": "第一性原理专家",
