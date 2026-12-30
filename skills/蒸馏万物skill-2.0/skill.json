@@ -1,0 +1,32 @@
+{
+  "name": "蒸馏万物skill-2.0",
+  "slug": "cangjie-skill",
+  "version": "2.0",
+  "entry": "SKILL.md",
+  "summary": "把书、长视频、播客、课程或访谈蒸馏成一组可执行、可触发、可测试的 Agent Skill",
+  "origin": "upstream",
+  "source": "https://github.com/kangarooking/cangjie-skill",
+  "upstream_commit": "9ebc23b8733eca03b62d61e455a0dd1493828d1c",
+  "upstream_version": "2.5.0",
+  "license": "MIT",
+  "updated": "2026-12-30",
+  "category": "提示词与 Skill 构建",
+  "status": "draft",
+  "dependencies": [],
+  "validation": "同步上游 main（9ebc23b，仍标 v2.5.0）在 3adf9e6 之后的 2 项脚本修复（缺 PyYAML 时 doctor 可达、also_read 支持 capability_id/slug 双契约）及 SKILL.md 依赖说明；保留蒸馏万物命名与触发词。Python 3.13 单测 25/26 通过（1 项符号链接用例因 Windows 无符号链接特权在基线同样报错），缺 PyYAML doctor 与 also_read 双契约定向回归通过；真实书籍/视频端到端蒸馏未在本次执行",
+  "subcategory": "Skill 构建",
+  "tags": [
+    "拆书",
+    "知识蒸馏",
+    "Skill 生成",
+    "长内容"
+  ],
+  "content_type": "Skill",
+  "id": "蒸馏万物skill",
+  "repository": {
+    "url": "https://github.com/fanke52013141-cmd/skill_backup_repo.git",
+    "branch": "main",
+    "path": "skills/蒸馏万物skill-2.0"
+  },
+  "directory": "蒸馏万物skill-1.0"
+}

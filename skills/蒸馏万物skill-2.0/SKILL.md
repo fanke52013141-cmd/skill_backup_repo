@@ -1,5 +1,5 @@
 ---
-name: 蒸馏万物skill-1.0
+name: 蒸馏万物skill-2.0
 description: >
   把书、长视频转写、播客、课程或访谈蒸馏成一组可执行、可触发、可测试的 Agent Skill（拆书 / 知识蒸馏）。
   当用户说“拆书”“蒸馏一本书”“把 XX 书做成 skill”“把这个视频/播客/课程蒸馏成 skill”“蒸馏万物”
@@ -50,6 +50,8 @@ description: >
 ## 输入要求
 
 在开始前**必须**从用户处确认:
+
+> **脚本依赖**: 确定性脚本(`scripts/`)需要 Python 3.10+ 与 PyYAML(`python3 -m pip install pyyaml`)。缺 PyYAML 时先运行 `python3 scripts/cangjie.py doctor` 自检,它会给出安装指引。
 1. **内容文本来源**: PDF / EPUB / TXT / 字幕文件 / 转写稿路径, 或可访问的纯文本。**不要**在没有文本的情况下"凭记忆"蒸馏 — 宁可停下来问用户要。(视频/播客建议先用 video-downloader 类工具拿到转写文本)
 2. **内容元信息**: 书籍是"书名 + 作者 + 出版年"; 视频/播客/课程是"标题 + 作者(UP 主/主播/讲者) + 发布时间"。用于目录命名和审计。
 3. **使用目的**（决定输出模式推荐）: 学习/查阅这本书 → 倾向 single；接入日常工作流、跨书组合 → 倾向 pack。不确定时按 single-first 原则先推荐 single。

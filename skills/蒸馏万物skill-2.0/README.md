@@ -1,7 +1,7 @@
 # 仓颉 Skill 2.5.0
 
 补包日期：2026-09-13；版本号不变。
-源码提交：https://github.com/kangarooking/cangjie-skill/commit/3adf9e61eec96edf34055432942f2952cfd7cfd9
+源码提交：https://github.com/kangarooking/cangjie-skill/commit/9ebc23b8733eca03b62d61e455a0dd1493828d1c
 
 解压后把完整的 `cangjie-skill/` 目录安装到宿主的 skills 目录，不能只复制 SKILL.md。
 保留 methodology、extractors、templates、scripts、schemas 和 docs 等配套文件。
