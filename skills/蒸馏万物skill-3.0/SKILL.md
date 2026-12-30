@@ -1,5 +1,5 @@
 ---
-name: 蒸馏万物skill-2.0
+name: 蒸馏万物skill-3.0
 description: >
   把书、长视频转写、播客、课程或访谈蒸馏成一组可执行、可触发、可测试的 Agent Skill（拆书 / 知识蒸馏）。
   当用户说“拆书”“蒸馏一本书”“把 XX 书做成 skill”“把这个视频/播客/课程蒸馏成 skill”“蒸馏万物”
@@ -21,7 +21,7 @@ description: >
 - ✅ 做: 方法论 / 决策框架 / 操作流程 / 计算规则 / 排障 / 清单 / 原则的蒸馏，概念体系作为参考支撑
 - ❌ 不做: 书摘 / 读后感 / 作者人设角色扮演 (后者请用 nuwa-skill)
 
-## 核心方法论: RIA-TV++（v2.5 Bundle 版）
+## 核心方法论: RIA-TV++（Bundle 版）
 
 一个五阶段 + 并行提取 + 三重验证 + 晋级门 + darwin 兼容测试的流水线。详见 `methodology/00-overview.md`。
 
@@ -36,7 +36,7 @@ description: >
 阶段 5:   编译与交付             → cangjie.py compile（single/pack）+ DIGEST.md + 安装
 ```
 
-**v2.5 关键变化（ADR-002）**: 阶段 2–4 不再直接把每个单元写成独立的最终 Skill 目录，而是产出一份 **Capability Bundle**（`books/<slug>/.cangjie/capabilities/verified.yaml` + `cards/*.md`）。single 与 pack 都从这同一份 Bundle 由 `scripts/cangjie.py compile` 确定性编译，两者引用同一组稳定 `capability_id`。旧的 one-to-one 输出仍受支持（legacy-pack，见 `docs/migrations/2026-08-25-v2.0-to-v2.1.md`）。
+**Bundle 架构约定（ADR-002）**: 阶段 2–4 不再直接把每个单元写成独立的最终 Skill 目录，而是产出一份 **Capability Bundle**（`books/<slug>/.cangjie/capabilities/verified.yaml` + `cards/*.md`）。single 与 pack 都从这同一份 Bundle 由 `scripts/cangjie.py compile` 确定性编译，两者引用同一组稳定 `capability_id`。旧的 one-to-one 输出仍受支持（legacy-pack，见 `docs/migrations/2026-08-25-v2.0-to-v2.1.md`）。
 
 ## 何时调用此 skill
 
@@ -52,6 +52,7 @@ description: >
 在开始前**必须**从用户处确认:
 
 > **脚本依赖**: 确定性脚本(`scripts/`)需要 Python 3.10+ 与 PyYAML(`python3 -m pip install pyyaml`)。缺 PyYAML 时先运行 `python3 scripts/cangjie.py doctor` 自检,它会给出安装指引。
+
 1. **内容文本来源**: PDF / EPUB / TXT / 字幕文件 / 转写稿路径, 或可访问的纯文本。**不要**在没有文本的情况下"凭记忆"蒸馏 — 宁可停下来问用户要。(视频/播客建议先用 video-downloader 类工具拿到转写文本)
 2. **内容元信息**: 书籍是"书名 + 作者 + 出版年"; 视频/播客/课程是"标题 + 作者(UP 主/主播/讲者) + 发布时间"。用于目录命名和审计。
 3. **使用目的**（决定输出模式推荐）: 学习/查阅这本书 → 倾向 single；接入日常工作流、跨书组合 → 倾向 pack。不确定时按 single-first 原则先推荐 single。
@@ -73,7 +74,7 @@ books/<book-slug>/
 ├── DIGEST.md                  # 阶段 5 产出: 面向读者的精华长文
 ├── candidates/                # 阶段 1 产出: 原始候选池 (审计用)
 ├── rejected/                  # 阶段 1.5 淘汰的单元 + 原因 (审计用)
-└── .cangjie/                  # v2.5 侧车层（编译事实源 + 运行记录）
+└── .cangjie/                  # 侧车层（编译事实源 + 运行记录）
     ├── capabilities/
     │   ├── verified.yaml      # Capability Bundle（唯一编译事实源, capability-bundle.schema.json）
     │   ├── cards/<slug>.md    # RIA 能力卡（R/I/A1/A2/E/B, 阶段 2 产出）
@@ -173,7 +174,7 @@ books/<book-slug>/
 ## 与 nuwa-skill / darwin-skill 的生态定位
 
 - **nuwa-skill**: 蒸馏人 (思维方式 / 表达 DNA)
-- **蒸馏万物skill** (本 skill，原 cangjie-skill): 蒸馏书 (方法论 / 框架 / 原则)
+- **蒸馏万物skill** (本 skill): 蒸馏书 (方法论 / 框架 / 原则)
 - **darwin-skill**: 进化任意 skill
 
 三者咬合: 本 skill 输出的评测用例遵循 darwin-skill 格式,以便产出的 skill 可直接接入 darwin 做自动进化。
